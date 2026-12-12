@@ -1,0 +1,1 @@
+puts "hiraten-34"
