@@ -1,6 +1,8 @@
 {
   "name": "hackathon2026 (Rails)",
-  "image": "mcr.microsoft.com/devcontainers/ruby:3",
+  "build": {
+    "dockerfile": "Dockerfile"
+  },
   "features": {
     "ghcr.io/devcontainers/features/sshd:1": {
       "version": "latest"
