@@ -27,7 +27,15 @@ config/master.key
 # dotenv, dotenv-rails
 # TODO Comment out these rules if environment variables can be committed
 .env
-.env*.local
+.env*
+!.env.example
+
+# Rails encrypted credentials keys
+/config/credentials/*.key
+
+# OS generated files
+.DS_Store
+Thumbs.db
 
 ## Environment normalization:
 /.bundle

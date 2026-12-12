@@ -1,0 +1,11 @@
+# Normalize line endings to LF across Windows / macOS / Linux / Codespaces
+* text=auto eol=lf
+
+# Keep shell scripts and Rails binstubs strictly LF
+*.sh text eol=lf
+bin/* text eol=lf
+
+# Collapse generated lockfiles in GitHub PR diffs
+Gemfile.lock linguist-generated=true
+yarn.lock linguist-generated=true
+package-lock.json linguist-generated=true

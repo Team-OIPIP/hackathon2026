@@ -52,9 +52,17 @@ Squash and merge 時に **PR タイトルがそのまま `main` のコミット�
 - **`Squash and merge` に統一** しています（Merge commit / Rebase merge は無効化済み）。
 - マージ完了後、マージ済みブランチは自動で削除されます。
 
-## Rails 開発時の注意
+## Rails 開発時の注意（コンフリクト・環境ズレ防止）
 
-- **DB マイグレーション**: `db/migrate/*` を追加したら `rails db:migrate` を実行し、更新された `db/schema.rb` もセットでコミットしてください。
-- **Gem の追加・更新**: `Gemfile` / `Gemfile.lock` を変更した場合は、他メンバーが `bundle install` を忘れないよう PR 本文に明記してください。
-- **秘密情報の管理**: API キー、`config/master.key`、`.env` などの秘密情報は **絶対にコミットしないでください**。必要な環境変数が増えた場合は、ダミー値を入れた `.env.example` のみをコミットしてください。
-- **開発環境**: このリポジトリは GitHub Codespaces（`.devcontainer/`）に対応しています。
+- **DB マイグレーション & `db/schema.rb`**:
+  - `db/migrate/*` を追加したら `bin/rails db:migrate` を実行し、更新された `db/schema.rb` もセットでコミットしてください。
+  - `db/schema.rb` が他 PR とコンフリクトした場合は手動で無理に直さず、`main` を取り込んだ上で `bin/rails db:migrate` を再実行して生成し直してください。
+- **Gem の追加・更新**:
+  - `Gemfile` と `Gemfile.lock` は必ずセットでコミットし、他メンバーが `bundle install` を忘れないよう PR 本文に明記してください。
+- **秘密情報・環境変数の管理**:
+  - API キー、`config/master.key`、`config/credentials/*.key`、`.env` などの秘密情報は **絶対にコミットしないでください**（`.gitignore` で除外済み）。
+  - 新しい環境変数を追加した場合は、ダミー値を入れた `.env.example` のみをコミットし、PR 本文に記載してください。
+- **フォーマット・改行コード**:
+  - `.editorconfig` と `.gitattributes` で **UTF-8 / LF / スペース2** に統一しています。エディタの EditorConfig サポートを有効にしてください。
+- **開発環境**:
+  - Ruby バージョン等の環境ズレを防ぐため、GitHub Codespaces（`.devcontainer/`）の利用を推奨します。ローカル開発時はリポジトリの `.ruby-version`（アプリ作成後に設置）に合わせてください。
