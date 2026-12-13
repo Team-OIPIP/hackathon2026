@@ -3,30 +3,41 @@ marp: true
 theme: gaia
 paginate: true
 size: 16:9
-backgroundColor: #f8fafc
-color: #0f172a
 style: |
   section {
+    background: #f8fafc;
+    color: #0f172a;
     font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", "Yu Gothic", sans-serif;
     padding: 48px 60px;
     font-size: 26px;
     line-height: 1.5;
   }
   section.lead {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%);
-    color: #f8fafc;
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a5f 100%) !important;
+    color: #f8fafc !important;
     text-align: left;
     justify-content: center;
   }
   section.lead h1 {
     font-size: 52px;
     color: #38bdf8;
-    margin-bottom: 16px;
+    border-bottom: 3px solid #38bdf8;
+    margin-bottom: 20px;
   }
   section.lead h2 {
     font-size: 28px;
-    color: #e2e8f0;
+    color: #f1f5f9;
     font-weight: normal;
+  }
+  section.lead h3,
+  section.lead strong,
+  section.lead li,
+  section.lead p {
+    color: #f8fafc;
+  }
+  section.lead code {
+    background: rgba(255, 255, 255, 0.14);
+    color: #e0f2fe;
   }
   h1 {
     color: #0369a1;
@@ -71,7 +82,7 @@ style: |
 <!-- _paginate: false -->
 
 # 車なし往復到達マップ（仮）
-## ある地点から目標時間内に「行って・滞在して・帰れる」範囲と施設を可視化する Rails アプリ
+## ある地点から目標時間内に「行って・滞在して・帰れる」<br>範囲と施設を可視化する Rails アプリ
 
 **Team-OIPIP**（Organic Ignorance ~Power is Power~）
 松江高専 ハッカソン 成果発表会（持ち時間：15分）
@@ -175,34 +186,32 @@ style: |
 
 ---
 
-# 3. 検証（方法・結果）
+# 3. 検証（方法）
 
-<div class="columns">
-<div class="card">
-
-### 検証方法
 - **自動テスト（Minitest）**
-  - モデル（制約・関連）
+  - モデル（制約・関連）の単体テスト
   - 往路は着けるが滞在後に帰れない便が除外されるかの検証
-  - API 正常系（200）/ 異常系（400・404）
+  - API 正常系（200）/ 異常系（400・404）のリクエストテスト
 - **CI（GitHub Actions）**
-  - PR ごとに `RuboCop` + `bin/rails test` を自動実行
+  - PR ごとに `RuboCop` ＋ `bin/rails test` を自動実行
 - **実データ検証（松江市）**
-  - TODO: 取り込んだ停留所数・便数・施設数・応答時間を記入
+  - 松江市営バス・一畑バス GTFS-JP と OSM 施設データを取り込み、実測の応答時間・到達結果を確認
 
-</div>
+---
+
+# 3. 検証（結果）
+
 <div class="card">
 
 ### 検証結果（TODO: 実測値を追記）
-- 自動テスト：`bin/rails test` 全件パス（CI グリーン）
-- 取り込みデータ規模（松江市）：
-  - 停留所数：`TODO` 件
-  - 便数：`TODO` 便
-  - 施設数：`TODO` 件
-- 検索 API 応答時間：`TODO` ms
+- **自動テスト**: `bin/rails test` 全件パス（CI グリーン）
+- **取り込みデータ規模（松江市）**:
+  - 停留所数：`TODO` 件 / 便数：`TODO` 便 / 施設数：`TODO` 件
+- **検索 API 応答時間**: `TODO` ms
 
 </div>
-</div>
+
+> TODO: 実データ検証時の画面スクリーンショットや測定結果を追記
 
 ---
 
