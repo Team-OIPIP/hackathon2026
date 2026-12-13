@@ -33,6 +33,10 @@ OpenStreetMap（OSM）および公共交通の時刻表オープンデータ（G
 
 `main` ブランチへの直接 push は禁止しています。開発手順（Codespaces の GUI 操作手順・ブランチ命名・PR ルール・Rails 開発時の注意点）は [CONTRIBUTING.md](CONTRIBUTING.md) を参照してください。
 
+## アプリ起動方法
+
+`bin/rails server`で起動
+
 ## ライセンス
 
 [MIT License](LICENSE)

@@ -12,5 +12,5 @@
     }
   },
   "forwardPorts": [3000],
-  "postCreateCommand": "ruby -v && bundle -v"
+  "postCreateCommand": "ruby -v && bundle -v && bundle install && bin/rails db:prepare"
 }
