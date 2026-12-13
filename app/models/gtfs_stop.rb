@@ -1,0 +1,2 @@
+class GtfsStop < ApplicationRecord
+end

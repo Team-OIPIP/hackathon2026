@@ -1,0 +1,2 @@
+class GtfsAgency < ApplicationRecord
+end

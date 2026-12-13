@@ -1,0 +1,2 @@
+class GtfsStopTime < ApplicationRecord
+end

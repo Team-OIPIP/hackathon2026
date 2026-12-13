@@ -1,0 +1,2 @@
+class GtfsRoute < ApplicationRecord
+end

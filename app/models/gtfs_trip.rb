@@ -1,0 +1,2 @@
+class GtfsTrip < ApplicationRecord
+end
