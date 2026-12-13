@@ -1,10 +1,16 @@
 <div style="display:flex; gap:1rem;">
   <div id="map" style="flex:4; height:80vh;"></div>
   <aside style="flex:1;">
+    <h3>地域</h3>
+    <select data-map-region>
+      <option value="matsue">松江市</option>
+    </select>
+
     <h3>起点</h3>
     <% %w[松江駅 県民会館前 松江しんじ湖温泉駅 ＪＲ出雲市駅].each do |name| %>
       <button type="button" data-map-hub="<%= name %>"><%= name %></button>
     <% end %>
+    <p>地図をクリックしても起点を指定できます</p>
 
     <h3>移動手段</h3>
     <button type="button" data-map-mode="walk">徒歩</button>
@@ -17,6 +23,12 @@
       <input type="range" min="0" max="8" value="2" data-map-hour>
     </div>
 
+    <h3>移動時間（片道・分）</h3>
+    <input type="number" min="5" max="120" step="5" value="30" data-map-travel>
+
+    <h3>滞在時間（分）</h3>
+    <input type="number" min="0" max="480" step="15" value="60" data-map-stay>
+
     <h3>表示</h3>
     <button type="button" data-map-view="bands">等時線</button>
     <button type="button" data-map-view="grid">格子</button>
@@ -28,6 +40,7 @@
     <% end %>
 
     <div data-map-counts></div>
+    <div data-map-list></div>
   </aside>
 </div>
 <script src="/map.js"></script>
