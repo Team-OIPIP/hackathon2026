@@ -1,4 +1,4 @@
-// 地図UI（Issue #8）
+// 地図UI（Issue #8 / #9 重み付けカスタマイズ）
 // Rails API（GET /api/regions / GET /api/reach）から取得した
 // 到達可能な停留所・施設を Leaflet + 地理院タイル上に描画する。
 // 検索条件は URL クエリと同期し、共有リンクとして使える。
@@ -19,6 +19,7 @@ const CATEGORIES = {
 const state = {
   hub: "松江駅", mode: "transit", hour: 12, categories: new Set(),
   region: "matsue", travel: 30, stay: 60, lat: null, lng: null,
+  weights: { hospital: 3, supermarket: 3, convenience: 1, cafe: 1, restaurant: 1, tourism: 1, park: 1, public: 1 },
 };
 let map = null, stopLayer = null, pinLayer = null, originMarker = null, lastResult = null;
 
@@ -114,9 +115,10 @@ function drawResult() {
   const summary = json.poi_summary || {};
   const total = Object.values(summary).reduce((a, b) => a + b, 0);
   const countsEl = document.querySelector("[data-map-counts]");
+  const score = Object.entries(summary).reduce((a, [k, v]) => a + v * (state.weights[k] ?? 1), 0);
   countsEl.innerHTML = total === 0
     ? "<p>到達可能な施設がありません（データ取り込み後に表示されます）</p>"
-    : `<p><strong>合計 ${total}件</strong>（往復＋${state.stay}分滞在できる施設数）</p><ul>` +
+    : `<p><strong>合計 ${total}件</strong>（往復＋${state.stay}分滞在できる施設数）</p><p><strong>暮らしやすさスコア: ${score}</strong>（カテゴリ重み付け）</p><ul>` +
       Object.entries(summary).map(([k, v]) => `<li>${CATEGORIES[k] || k}: ${v}件</li>`).join("") + "</ul>";
 
   // 施設一覧（最大50件）
@@ -159,6 +161,24 @@ function bindForm() {
       state.categories.has(c) ? state.categories.delete(c) : state.categories.add(c);
       b.classList.toggle("active", state.categories.has(c));
       writeQuery();
+      drawResult();
+    }));
+  // カテゴリ重み付け（Issue #9）: スライダー変更でスコアを再計算
+  document.querySelectorAll("[data-map-weight]").forEach((input) => {
+    const cat = input.dataset.mapWeight;
+    input.value = state.weights[cat] ?? 1;
+    input.addEventListener("input", () => { state.weights[cat] = Number(input.value); drawResult(); });
+  });
+  // 重みプリセット（買い物重視 / 観光重視 / 通学重視）
+  const PRESET_WEIGHTS = {
+    shopping: { hospital: 2, supermarket: 3, convenience: 3, cafe: 1, restaurant: 2, tourism: 0, park: 1, public: 1 },
+    tourism: { hospital: 1, supermarket: 1, convenience: 2, cafe: 3, restaurant: 3, tourism: 3, park: 2, public: 1 },
+    school: { hospital: 2, supermarket: 2, convenience: 3, cafe: 2, restaurant: 1, tourism: 0, park: 1, public: 3 },
+  };
+  document.querySelectorAll("[data-map-preset]").forEach((b) =>
+    b.addEventListener("click", () => {
+      Object.assign(state.weights, PRESET_WEIGHTS[b.dataset.mapPreset]);
+      document.querySelectorAll("[data-map-weight]").forEach((input) => { input.value = state.weights[input.dataset.mapWeight] ?? 1; });
       drawResult();
     }));
 }

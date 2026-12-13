@@ -34,6 +34,18 @@
       <button type="button" data-map-cat="<%= id %>"><%= label %></button>
     <% end %>
 
+    <h3>重み付け（暮らしやすさスコア）</h3>
+    <button type="button" data-map-preset="shopping">買い物重視</button>
+    <button type="button" data-map-preset="tourism">観光重視</button>
+    <button type="button" data-map-preset="school">通学重視</button>
+    <% { hospital: "医療", supermarket: "スーパー", convenience: "コンビニ",
+         cafe: "カフェ", restaurant: "飲食", tourism: "観光",
+         park: "公園", public: "公共施設" }.each do |id, label| %>
+      <label style="display:block;"><%= label %>
+        <input type="range" min="0" max="3" step="1" value="1" data-map-weight="<%= id %>">
+      </label>
+    <% end %>
+
     <div data-map-counts></div>
     <div data-map-list></div>
   </aside>
