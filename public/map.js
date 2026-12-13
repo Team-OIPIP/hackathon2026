@@ -12,8 +12,8 @@ const PRESETS = {
   "ＪＲ出雲市駅": [35.3608, 132.7565],
 };
 const CATEGORIES = {
-  hospital: "医療", supermarket: "スーパー", convenience: "コンビニ",
-  cafe: "カフェ", restaurant: "飲食", tourism: "観光", park: "公園", public: "公共施設",
+  medical: "医療", supermarket: "スーパー", commercial: "商業施設",
+  convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽", food: "飲食・カフェ",
 };
 
 const state = {
@@ -152,7 +152,7 @@ function bindForm() {
   travelInput.addEventListener("change", () => { state.travel = Number(travelInput.value); render(); });
   const stayInput = document.querySelector("[data-map-stay]");
   stayInput.value = state.stay;
-  stayInput.addEventListener("change", () => { state.stay = Number(travelInput.value); render(); });
+  stayInput.addEventListener("change", () => { state.stay = Number(stayInput.value); render(); });
   document.querySelectorAll("[data-map-cat]").forEach((b) =>
     b.addEventListener("click", () => {
       const c = b.dataset.mapCat;

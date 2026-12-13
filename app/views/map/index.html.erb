@@ -28,9 +28,9 @@
     <input type="number" min="0" max="480" step="15" value="60" data-map-stay>
 
     <h3>施設カテゴリ</h3>
-    <% { hospital: "医療", supermarket: "スーパー", convenience: "コンビニ",
-         cafe: "カフェ", restaurant: "飲食", tourism: "観光",
-         park: "公園", public: "公共施設" }.each do |id, label| %>
+    <% { medical: "医療", supermarket: "スーパー", commercial: "商業施設",
+         convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽",
+         food: "飲食・カフェ" }.each do |id, label| %>
       <button type="button" data-map-cat="<%= id %>"><%= label %></button>
     <% end %>
 
