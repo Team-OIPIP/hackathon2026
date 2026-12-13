@@ -12,14 +12,14 @@ const PRESETS = {
   "ＪＲ出雲市駅": [35.3608, 132.7565],
 };
 const CATEGORIES = {
-  hospital: "医療", supermarket: "スーパー", convenience: "コンビニ",
-  cafe: "カフェ", restaurant: "飲食", tourism: "観光", park: "公園", public: "公共施設",
+  medical: "医療", supermarket: "スーパー", commercial: "商業施設",
+  convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽", food: "飲食・カフェ",
 };
 
 const state = {
   hub: "松江駅", mode: "transit", hour: 12, categories: new Set(),
   region: "matsue", travel: 30, stay: 60, lat: null, lng: null,
-  weights: { hospital: 3, supermarket: 3, convenience: 1, cafe: 1, restaurant: 1, tourism: 1, park: 1, public: 1 },
+  weights: { medical: 3, supermarket: 3, commercial: 2, convenience: 1, tourism: 1, entertainment: 1, food: 1 },
 };
 let map = null, stopLayer = null, pinLayer = null, originMarker = null, lastResult = null;
 
@@ -154,7 +154,7 @@ function bindForm() {
   travelInput.addEventListener("change", () => { state.travel = Number(travelInput.value); render(); });
   const stayInput = document.querySelector("[data-map-stay]");
   stayInput.value = state.stay;
-  stayInput.addEventListener("change", () => { state.stay = Number(travelInput.value); render(); });
+  stayInput.addEventListener("change", () => { state.stay = Number(stayInput.value); render(); });
   document.querySelectorAll("[data-map-cat]").forEach((b) =>
     b.addEventListener("click", () => {
       const c = b.dataset.mapCat;
@@ -171,9 +171,9 @@ function bindForm() {
   });
   // 重みプリセット（買い物重視 / 観光重視 / 通学重視）
   const PRESET_WEIGHTS = {
-    shopping: { hospital: 2, supermarket: 3, convenience: 3, cafe: 1, restaurant: 2, tourism: 0, park: 1, public: 1 },
-    tourism: { hospital: 1, supermarket: 1, convenience: 2, cafe: 3, restaurant: 3, tourism: 3, park: 2, public: 1 },
-    school: { hospital: 2, supermarket: 2, convenience: 3, cafe: 2, restaurant: 1, tourism: 0, park: 1, public: 3 },
+    shopping: { medical: 2, supermarket: 3, commercial: 3, convenience: 3, tourism: 0, entertainment: 1, food: 2 },
+    tourism: { medical: 1, supermarket: 1, commercial: 2, convenience: 2, tourism: 3, entertainment: 2, food: 3 },
+    school: { medical: 2, supermarket: 2, commercial: 1, convenience: 3, tourism: 1, entertainment: 2, food: 1 },
   };
   document.querySelectorAll("[data-map-preset]").forEach((b) =>
     b.addEventListener("click", () => {
