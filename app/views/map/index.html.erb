@@ -14,9 +14,7 @@
 
     <h3>移動手段</h3>
     <button type="button" data-map-mode="walk">徒歩</button>
-    <button type="button" data-map-mode="bus">バス＋徒歩</button>
-    <button type="button" data-map-mode="bike">自転車</button>
-    <button type="button" data-map-mode="latest">帰りの最終</button>
+    <button type="button" data-map-mode="transit">バス＋徒歩</button>
 
     <div data-map-hour-wrap>
       <h3 data-map-hour-label>12時出発</h3>
@@ -29,13 +27,10 @@
     <h3>滞在時間（分）</h3>
     <input type="number" min="0" max="480" step="15" value="60" data-map-stay>
 
-    <h3>表示</h3>
-    <button type="button" data-map-view="bands">等時線</button>
-    <button type="button" data-map-view="grid">格子</button>
-
     <h3>施設カテゴリ</h3>
-    <% { medical: "医療", grocery: "スーパー", commercial: "商業施設",
-         convenience: "コンビニ", entertainment: "娯楽", food: "飲食" }.each do |id, label| %>
+    <% { hospital: "医療", supermarket: "スーパー", convenience: "コンビニ",
+         cafe: "カフェ", restaurant: "飲食", tourism: "観光",
+         park: "公園", public: "公共施設" }.each do |id, label| %>
       <button type="button" data-map-cat="<%= id %>"><%= label %></button>
     <% end %>
 
