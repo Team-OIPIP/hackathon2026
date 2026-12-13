@@ -11,6 +11,14 @@
       "version": "latest"
     }
   },
+  "customizations": {
+    "vscode": {
+      "extensions": [
+        "marp-team.marp-vscode",
+        "EditorConfig.EditorConfig"
+      ]
+    }
+  },
   "forwardPorts": [3000],
   "postCreateCommand": "ruby -v && bundle -v && bundle install && bin/rails db:prepare"
 }
