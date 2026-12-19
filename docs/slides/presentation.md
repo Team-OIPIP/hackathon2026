@@ -64,6 +64,17 @@ style: |
     gap: 32px;
     align-items: start;
   }
+  .demo-grid {
+    display: grid;
+    grid-template-columns: 470px 1fr;
+    gap: 28px;
+    align-items: center;
+  }
+  .demo-grid img {
+    border-radius: 8px;
+    border: 1px solid #cbd5e1;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.12);
+  }
   .card {
     background: #ffffff;
     border: 1px solid #cbd5e1;
@@ -147,17 +158,22 @@ style: |
 
 # 2. ライブデモ（実演：約 3〜4 分）
 
+<div class="demo-grid">
 <div class="card">
 
-### デモシナリオ（Codespaces ポート公開で実演）
-1. **松江駅** を起点に「10:00 出発 / 移動 30 分以内 / 滞在 60 分」で検索
-2. **「徒歩のみ」 vs 「徒歩＋公共交通」** で到達範囲・施設数がどれだけ広がるか比較
-3. **出発時刻（昼 vs 夜）** を変えたとき、終バス制約で「帰れなくなる範囲」が変化する様子を確認
-4. 地図上で別の起点を指定し、周辺施設カテゴリ別の件数を確認
+### デモシナリオ
+1. **松江駅**起点（12時・30分・滞在60分）
+2. **徒歩のみ vs バス＋徒歩**を比較
+3. **昼 vs 夜**の終バス制約を確認
+4. **カテゴリ・重み付け**でスコア確認
 
 </div>
+<div>
 
-> TODO: デモ用スクリーンショットを `docs/slides/images/` に追加し、オフライン時用の保険として貼付
+![w:640](images/demo-isochrone.png)
+
+</div>
+</div>
 
 ---
 
@@ -200,18 +216,23 @@ style: |
 
 # 3. 検証（結果）
 
+<div class="demo-grid">
 <div class="card">
 
 ### 検証結果（実測値）
-- **自動テスト**: `bin/rails test` 全件パス（CI グリーン）
-- **取り込みデータ規模（松江市）**:
-  - 停留所数（stops）：1054 件 / 便数（trips）：1058 便 / 施設数（pois）：1352 件
-- **松江駅起点の到達可能施設**: 650 件
-- **検索 API 応答時間**: 約2.0秒
+- **自動テスト**: `bin/rails test` 全件パス
+- **松江市データ**:
+  - 停留所 `1,054` / 便 `1,058` / 施設 `1,352`
+- **到達可能施設**: `650`〜`799` 件
+- **API 応答時間**: 約 `2.0` 秒
 
 </div>
+<div>
 
-> TODO: 実データ検証時の画面スクリーンショットや測定結果を追記
+![w:640](images/demo-tourism.png)
+
+</div>
+</div>
 
 ---
 

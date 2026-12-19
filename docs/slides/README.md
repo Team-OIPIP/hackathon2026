@@ -13,11 +13,11 @@ Node.js 環境があれば `npx` で書き出せます（ビルド成果物は�
 
 ```bash
 # HTML 出力（ブラウザ投影用）
-npx @marp-team/marp-cli docs/slides/presentation.md -o tmp/presentation.html
+npx @marp-team/marp-cli --allow-local-files docs/slides/presentation.md -o tmp/presentation.html
 
 # PDF 出力（オフライン保険・配布用）
-npx @marp-team/marp-cli docs/slides/presentation.md --pdf -o tmp/presentation.pdf
+npx @marp-team/marp-cli --allow-local-files docs/slides/presentation.md --pdf -o tmp/presentation.pdf
 
 # PowerPoint 出力（PPTX が必要な場合）
-npx @marp-team/marp-cli docs/slides/presentation.md --pptx -o tmp/presentation.pptx
+npx @marp-team/marp-cli --allow-local-files docs/slides/presentation.md --pptx -o tmp/presentation.pptx
 ```
