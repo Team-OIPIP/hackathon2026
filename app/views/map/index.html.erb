@@ -1,47 +1,75 @@
-<div style="display:flex; gap:1rem;">
-  <div id="map" style="flex:4; height:80vh;"></div>
-  <aside style="flex:1;">
+<style>
+  .map-layout { display: flex; gap: 1rem; height: 92vh; font-family: sans-serif; }
+  .map-canvas { flex: 4; height: 100%; border-radius: 8px; overflow: hidden; border: 1px solid #cbd5e1; }
+  .map-sidebar { flex: 1; min-width: 280px; max-width: 360px; overflow-y: auto; padding-right: 6px; }
+  .map-sidebar h3 { margin: 12px 0 6px; font-size: 0.95rem; color: #0f172a; border-bottom: 1px solid #e2e8f0; padding-bottom: 3px; }
+  .map-btn-group { display: flex; flex-wrap: wrap; gap: 4px; margin-bottom: 6px; }
+  .map-btn { padding: 4px 8px; font-size: 0.82rem; border: 1px solid #94a3b8; border-radius: 4px; background: #fff; color: #1e293b; cursor: pointer; }
+  .map-btn.active { background: #0284c7; color: #fff; border-color: #0284c7; font-weight: bold; }
+  .map-legend { background: rgba(255, 255, 255, 0.94); padding: 8px 10px; border-radius: 6px; box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2); font-size: 12px; line-height: 1.5; }
+  .map-legend-row { display: flex; align-items: center; gap: 6px; }
+  .map-legend-swatch { width: 14px; height: 12px; border-radius: 2px; display: inline-block; opacity: 0.75; }
+  .map-hint { font-size: 0.78rem; color: #64748b; margin: 4px 0 8px; }
+</style>
+
+<div class="map-layout">
+  <div id="map" class="map-canvas"></div>
+  <aside class="map-sidebar">
     <h3>地域</h3>
-    <select data-map-region>
+    <select data-map-region style="width:100%; padding:4px;">
       <option value="matsue">松江市</option>
     </select>
 
     <h3>起点</h3>
-    <% %w[松江駅 県民会館前 松江しんじ湖温泉駅 ＪＲ出雲市駅].each do |name| %>
-      <button type="button" data-map-hub="<%= name %>"><%= name %></button>
-    <% end %>
-    <p>地図をクリックしても起点を指定できます</p>
+    <div class="map-btn-group">
+      <% %w[松江駅 県民会館前 松江しんじ湖温泉駅 ＪＲ出雲市駅].each do |name| %>
+        <button type="button" class="map-btn" data-map-hub="<%= name %>"><%= name %></button>
+      <% end %>
+    </div>
+    <p class="map-hint">地図をクリックしても任意の起点を指定できます</p>
 
     <h3>移動手段</h3>
-    <button type="button" data-map-mode="walk">徒歩</button>
-    <button type="button" data-map-mode="transit">バス＋徒歩</button>
+    <div class="map-btn-group">
+      <button type="button" class="map-btn" data-map-mode="walk">徒歩のみ</button>
+      <button type="button" class="map-btn" data-map-mode="transit">バス＋徒歩</button>
+    </div>
 
     <div data-map-hour-wrap>
       <h3 data-map-hour-label>12時出発</h3>
-      <input type="range" min="0" max="8" value="2" data-map-hour>
+      <input type="range" min="0" max="8" value="2" data-map-hour style="width:100%;">
     </div>
 
-    <h3>移動時間（片道・分）</h3>
-    <input type="number" min="5" max="120" step="5" value="30" data-map-travel>
+    <h3>移動時間（片道・分） / 滞在時間（分）</h3>
+    <div style="display:flex; gap:8px; align-items:center;">
+      <label style="font-size:0.82rem;">片道
+        <input type="number" min="5" max="120" step="5" value="30" data-map-travel style="width:60px;">分
+      </label>
+      <label style="font-size:0.82rem;">滞在
+        <input type="number" min="0" max="480" step="15" value="60" data-map-stay style="width:64px;">分
+      </label>
+    </div>
 
-    <h3>滞在時間（分）</h3>
-    <input type="number" min="0" max="480" step="15" value="60" data-map-stay>
-
-    <h3>施設カテゴリ</h3>
-    <% { medical: "医療", supermarket: "スーパー", commercial: "商業施設",
-         convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽",
-         food: "飲食・カフェ" }.each do |id, label| %>
-      <button type="button" data-map-cat="<%= id %>"><%= label %></button>
-    <% end %>
+    <h3>施設マーカー表示（カテゴリ選択）</h3>
+    <p class="map-hint">選択したカテゴリの施設のみ地図上に表示します</p>
+    <div class="map-btn-group">
+      <% { medical: "医療", supermarket: "スーパー", commercial: "商業施設",
+           convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽",
+           food: "飲食・カフェ" }.each do |id, label| %>
+        <button type="button" class="map-btn" data-map-cat="<%= id %>"><%= label %></button>
+      <% end %>
+    </div>
 
     <h3>重み付け（暮らしやすさスコア）</h3>
-    <button type="button" data-map-preset="shopping">買い物重視</button>
-    <button type="button" data-map-preset="tourism">観光重視</button>
-    <button type="button" data-map-preset="school">通学重視</button>
+    <div class="map-btn-group">
+      <button type="button" class="map-btn" data-map-preset="shopping">買い物重視</button>
+      <button type="button" class="map-btn" data-map-preset="tourism">観光重視</button>
+      <button type="button" class="map-btn" data-map-preset="school">通学重視</button>
+    </div>
     <% { medical: "医療", supermarket: "スーパー", commercial: "商業施設",
          convenience: "コンビニ", tourism: "観光・公園", entertainment: "娯楽",
          food: "飲食・カフェ" }.each do |id, label| %>
-      <label style="display:block;"><%= label %>
+      <label style="display:flex; justify-content:space-between; font-size:0.82rem; align-items:center;">
+        <span><%= label %></span>
         <input type="range" min="0" max="3" step="1" value="1" data-map-weight="<%= id %>">
       </label>
     <% end %>
