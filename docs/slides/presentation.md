@@ -92,7 +92,7 @@ style: |
 <!-- _class: lead -->
 <!-- _paginate: false -->
 
-# 車なし往復到達マップ（仮）
+# 車なし往復到達マップ
 ## ある地点から目標時間内に「行って・滞在して・帰れる」<br>範囲と施設を可視化する Rails アプリ
 
 **Team-OIPIP**（Organic Ignorance -Power is power.-）
